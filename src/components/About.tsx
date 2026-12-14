@@ -1,16 +1,16 @@
 import { animate, useInView } from "motion/react";
 import { useEffect, useRef } from "react";
-import { profile, skills } from "../data/portfolio";
+import { profile, projects, skills } from "../data/portfolio";
 import Reveal from "./Reveal";
 import Section from "./Section";
 
 const totalTechnologies = skills.reduce((sum, group) => sum + group.items.length, 0);
 
 const highlights = [
-  { value: 1, suffix: "+", label: "Years of production experience" },
-  { value: 40, suffix: "+", label: "REST API endpoints shipped" },
+  { value: 1.5, suffix: "+", label: "Years of production experience" },
+  { value: 800, suffix: "+", label: "API endpoints built" },
   { value: totalTechnologies, suffix: "+", label: "Technologies & tools" },
-  { value: 4, suffix: "", label: "Production projects led" },
+  { value: projects.length, suffix: "", label: "Projects worked on" },
 ];
 
 function Stat({
@@ -24,13 +24,15 @@ function Stat({
 
   useEffect(() => {
     if (!inView) return;
+    // count with as many decimals as the target has, so 1.5 does not round to 2
+    const decimals = Number.isInteger(value) ? 0 : 1;
     const controls = animate(0, value, {
       duration: 1.2,
       delay,
       ease: "easeOut",
       onUpdate: (latest) => {
         if (numberRef.current) {
-          numberRef.current.textContent = `${Math.round(latest)}${suffix}`;
+          numberRef.current.textContent = `${latest.toFixed(decimals)}${suffix}`;
         }
       },
     });

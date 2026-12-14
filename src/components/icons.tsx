@@ -59,10 +59,10 @@ export function ExternalLinkIcon({ className = "size-3.5" }: IconProps) {
   );
 }
 
-export function SparkleIcon({ className = "size-3.5" }: IconProps) {
+export function StarIcon({ className = "size-3.5" }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-      <path d="M12 2c.3 3.3 1 5.6 2.2 6.8S17.7 10.7 21 11c-3.3.3-5.6 1-6.8 2.2S12.3 16.7 12 20c-.3-3.3-1-5.6-2.2-6.8S6.3 11.3 3 11c3.3-.3 5.6-1 6.8-2.2S11.7 5.3 12 2Z" />
+      <path d="m12 2 3.09 6.26 6.91 1-5 4.87 1.18 6.88L12 17.77 5.82 21.01 7 14.13 2 9.26l6.91-1L12 2Z" />
     </svg>
   );
 }

@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { profile } from "../data/portfolio";
 import useTyped from "../hooks/useTyped";
+import { HeroArtifacts } from "./CodeArtifacts";
 import { ArrowIcon, GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
 
 const container = {
@@ -22,6 +23,7 @@ export default function Hero() {
         <div className="animate-blob absolute -top-32 left-[15%] h-96 w-96 rounded-full bg-accent/15 blur-3xl" />
         <div className="animate-blob-slow absolute top-20 right-[5%] h-80 w-80 rounded-full bg-accent-alt/10 blur-3xl" />
       </div>
+      <HeroArtifacts />
 
       <motion.div
         variants={container}

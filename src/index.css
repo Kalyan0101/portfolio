@@ -16,6 +16,16 @@
 
   --animate-blob: blob 14s ease-in-out infinite;
   --animate-blob-slow: blob 18s ease-in-out infinite reverse;
+  --animate-drift: drift 9s ease-in-out infinite;
+  --animate-drift-slow: drift 13s ease-in-out infinite reverse;
+  /* inside the background art; stagger these with animation-delay */
+  --animate-art-glow: art-glow 5s ease-in-out infinite;
+  --animate-art-flow: art-flow 5s linear infinite;
+  --animate-art-dash: art-dash 1.2s linear infinite;
+  --animate-art-spread: art-spread 4s ease-in-out infinite;
+  --animate-art-type: art-type 0.6s steps(24) backwards;
+  --animate-art-type-loop: art-type-loop 8s steps(16) infinite backwards;
+  --animate-art-clear: art-clear 8s step-end infinite;
   --animate-gradient-x: gradient-x 6s ease infinite;
   --animate-blink: blink 1s step-end infinite;
 
@@ -23,6 +33,40 @@
     0%, 100% { transform: translate(0, 0) scale(1); }
     33% { transform: translate(4rem, -3rem) scale(1.15); }
     66% { transform: translate(-3rem, 3rem) scale(0.9); }
+  }
+  @keyframes drift {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-14px) rotate(1.5deg); }
+  }
+  @keyframes art-glow {
+    0%, 35%, 100% { color: inherit; }
+    12% { color: var(--color-accent-soft); }
+  }
+  /* a short dash running the length of a path that has pathLength=100 */
+  @keyframes art-flow {
+    0% { stroke-dashoffset: 9; }
+    60%, 100% { stroke-dashoffset: -101; }
+  }
+  @keyframes art-dash {
+    to { stroke-dashoffset: -9; }
+  }
+  @keyframes art-spread {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(var(--shift)); }
+  }
+  @keyframes art-type {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+  }
+  @keyframes art-type-loop {
+    0% { clip-path: inset(0 100% 0 0); }
+    12%, 70% { clip-path: inset(0); }
+    70.1%, 100% { clip-path: inset(0 100% 0 0); }
+  }
+  /* same clock as art-type-loop: hides every line at once */
+  @keyframes art-clear {
+    0% { opacity: 1; }
+    70% { opacity: 0; }
   }
   @keyframes gradient-x {
     0%, 100% { background-position: 0% 50%; }
