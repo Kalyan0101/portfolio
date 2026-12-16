@@ -66,6 +66,14 @@ export default function Navbar() {
                   0{i + 1}.
                 </span>
                 {link.label}
+                {/* slides from link to link as you scroll */}
+                {active === link.href && (
+                  <motion.span
+                    layoutId="nav-underline"
+                    transition={{ type: "spring", stiffness: 350, damping: 22 }}
+                    className="absolute -bottom-1.5 left-0 h-0.5 w-full rounded bg-linear-to-r from-accent to-accent-alt shadow-[0_0_10px_rgba(34,211,238,0.9)]"
+                  />
+                )}
               </a>
             </motion.li>
           ))}

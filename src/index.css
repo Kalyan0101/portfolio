@@ -118,6 +118,63 @@ section[id] {
   animation: var(--animate-gradient-x);
 }
 
+/* a comet of light circling the border on hover; needs a positioned element */
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.beam-border::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 60%,
+    var(--color-accent) 80%,
+    var(--color-accent-alt) 95%,
+    transparent
+  );
+  /* keep only the ring the padding leaves */
+  mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.beam-border:hover::after {
+  opacity: 1;
+  animation: beam 1.8s linear infinite;
+}
+
+@keyframes beam {
+  to { --beam-angle: 360deg; }
+}
+
+/* a streak of light sweeping across a button */
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.6) 50%, transparent 65%);
+  transform: translateX(-100%);
+  animation: shine 2.8s ease-in-out infinite;
+}
+
+@keyframes shine {
+  40%, 100% { transform: translateX(100%); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

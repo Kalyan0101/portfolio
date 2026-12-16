@@ -10,26 +10,35 @@ type RevealProps = {
 };
 
 const offsets = {
-  bottom: { x: 0, y: 32 },
-  left: { x: -40, y: 0 },
-  right: { x: 40, y: 0 },
+  bottom: { x: 0, y: 90, rotateX: -45, rotateY: 0, rotate: 0 },
+  left: { x: -120, y: 0, rotateX: 0, rotateY: 55, rotate: -4 },
+  right: { x: 120, y: 0, rotateX: 0, rotateY: -55, rotate: 4 },
 } as const;
 
-/** Fades + slides children in when they scroll into view. */
+const settled = { opacity: 1, x: 0, y: 0, rotateX: 0, rotateY: 0, rotate: 0, scale: 1 };
+
+/** Swings children in from 3D space, out of focus, when they scroll into view. */
 export default function Reveal({
   children,
   delay = 0,
   from = "bottom",
   className,
 }: RevealProps) {
-  const { x, y } = offsets[from];
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, x, y }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      style={{ transformPerspective: 1000 }}
+      initial={{ ...offsets[from], opacity: 0, scale: 0.85, filter: "blur(12px)" }}
+      whileInView={{ ...settled, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.6, delay, ease: [0.21, 0.47, 0.32, 0.98] }}
+      transition={{
+        type: "spring",
+        stiffness: 90,
+        damping: 13,
+        delay,
+        opacity: { duration: 0.4, delay },
+        filter: { duration: 0.5, delay },
+      }}
     >
       {children}
     </motion.div>

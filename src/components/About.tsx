@@ -1,6 +1,7 @@
 import { animate, useInView } from "motion/react";
 import { useEffect, useRef } from "react";
 import { profile, projects, skills } from "../data/portfolio";
+import Tilt from "./fx/Tilt";
 import Reveal from "./Reveal";
 import Section from "./Section";
 
@@ -27,7 +28,7 @@ function Stat({
     // count with as many decimals as the target has, so 1.5 does not round to 2
     const decimals = Number.isInteger(value) ? 0 : 1;
     const controls = animate(0, value, {
-      duration: 1.2,
+      duration: 2.2,
       delay,
       ease: "easeOut",
       onUpdate: (latest) => {
@@ -40,7 +41,7 @@ function Stat({
   }, [inView, value, suffix, delay]);
 
   return (
-    <div className="rounded-xl border border-line bg-card p-5 transition-colors hover:border-accent/50">
+    <div className="beam-border relative h-full rounded-xl border border-line bg-card p-5 transition-colors hover:border-accent/50">
       <p ref={numberRef} className="text-3xl font-bold text-accent-soft">
         0{suffix}
       </p>
@@ -64,7 +65,9 @@ export default function About() {
         <div className="grid grid-cols-2 gap-4 md:col-span-2">
           {highlights.map((item, i) => (
             <Reveal key={item.label} delay={i * 0.1} from="right">
-              <Stat {...item} delay={i * 0.1} />
+              <Tilt className="h-full" max={16}>
+                <Stat {...item} delay={i * 0.1} />
+              </Tilt>
             </Reveal>
           ))}
         </div>

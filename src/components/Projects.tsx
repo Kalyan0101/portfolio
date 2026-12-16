@@ -7,6 +7,7 @@ import {
 import { useId, useState, type ReactNode } from "react";
 import { projects } from "../data/portfolio";
 import { ExternalLinkIcon, StarIcon } from "./icons";
+import Tilt from "./fx/Tilt";
 import Reveal from "./Reveal";
 import Section from "./Section";
 
@@ -38,7 +39,7 @@ function GlowCard({
   return (
     <article
       onMouseMove={handleMouseMove}
-      className={`group relative h-full overflow-hidden rounded-xl border border-line bg-card transition duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-[0_12px_40px_-16px_rgba(16,185,129,0.35)] ${className}`}
+      className={`beam-border group relative h-full overflow-hidden rounded-xl border border-line bg-card transition-[border-color,box-shadow] duration-300 hover:border-accent/60 hover:shadow-[0_12px_40px_-16px_rgba(16,185,129,0.35)] ${className}`}
     >
       <motion.div
         aria-hidden="true"
@@ -240,7 +241,9 @@ function ProjectGrid({ items }: { items: readonly Project[] }) {
           delay={(i % 2) * 0.1}
           className="md:last:odd:col-span-2"
         >
-          <ProjectCard project={project} />
+          <Tilt className="h-full" max={6}>
+            <ProjectCard project={project} />
+          </Tilt>
         </Reveal>
       ))}
     </div>
